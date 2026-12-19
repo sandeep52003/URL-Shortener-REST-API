@@ -52,6 +52,17 @@ class ShortenRequest(BaseModel):
     custom_code: Optional[str] = None
     expires_at: Optional[datetime] = None
 
+    @field_validator("expires_at")
+    @classmethod
+    def validate_expiration(cls, value: Optional[datetime]) -> Optional[datetime]:
+        if value is None:
+            return None
+        if value.tzinfo is None:
+            value = value.replace(tzinfo=timezone.utc)
+        if value <= datetime.now(timezone.utc):
+            raise ValueError("expires_at must be a future date and time")
+        return value
+
     @field_validator("custom_code")
     @classmethod
     def validate_custom_code(cls, v: Optional[str]) -> Optional[str]:
