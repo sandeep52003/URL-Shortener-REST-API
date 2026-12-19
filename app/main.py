@@ -5,7 +5,8 @@ import string
 from typing import Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Request, status
-from fastapi.responses import RedirectResponse
+from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, HttpUrl, field_validator
 from sqlalchemy import Column, DateTime, Integer, String, create_engine, update
 from sqlalchemy.exc import IntegrityError
@@ -101,10 +102,18 @@ class StatsResponse(BaseModel):
 
 
 app = FastAPI(
-    title="URL Shortener REST API",
+    title="Linklet — URL Shortener",
     description="Create short links, redirect safely, and track click analytics.",
     version="1.1.0",
 )
+
+# Serve the Linklet web interface from the same origin as the API.
+app.mount("/assets", StaticFiles(directory="static"), name="assets")
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse("static/index.html")
 
 
 def _is_expired(record: URLRecord) -> bool:
