@@ -1,14 +1,15 @@
 {
   "version": 2,
   "builds": [
-    { "src": "index.py", "use": "@vercel/python" }
+    {
+      "src": "index.py",
+      "use": "@vercel/python",
+      "config": {
+        "includeFiles": "static/**"
+      }
+    }
   ],
   "routes": [
     { "src": "/(.*)", "dest": "/index.py" }
-  ],
-  "functions": {
-    "index.py": {
-      "includeFiles": "static/**"
-    }
-  }
+  ]
 }
