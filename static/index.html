@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Create clean, trackable short links with Linklet.">
+  <title>Linklet — URL Shortener</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Linklet home"><span class="brand-mark">↗</span> linklet<span class="brand-dot">.</span></a>
+    <div class="top-meta"><span class="live-dot"></span> SIMPLE LINK MANAGEMENT <span class="version">API v1.1</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR LINKS, WITHOUT THE LENGTH</div>
+      <h1>Long links.<br><span>Short story.</span></h1>
+      <p class="intro-copy">Turn unwieldy URLs into shareable links. Add a custom alias, set an expiry, and keep an eye on every click.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel create-panel">
+        <div class="panel-heading">
+          <div><div class="step-label">01 / CREATE</div><h2>Make it shorter</h2></div>
+          <span class="heading-icon">↘</span>
+        </div>
+        <form id="shorten-form">
+          <label for="url">Destination URL</label>
+          <div class="input-wrap url-wrap"><span class="input-icon">↗</span><input id="url" name="url" type="url" placeholder="https://example.com/your/very/long/link" required autocomplete="url"></div>
+          <div class="field-grid">
+            <div><label for="custom-code">Custom alias <span class="optional">OPTIONAL</span></label><div class="input-wrap"><span class="prefix">linklet/</span><input id="custom-code" name="custom_code" maxlength="32" placeholder="my-link"></div></div>
+            <div><label for="expires-at">Expires at <span class="optional">OPTIONAL</span></label><div class="input-wrap"><input id="expires-at" name="expires_at" type="datetime-local"></div></div>
+          </div>
+          <button class="primary-btn" type="submit"><span>Generate short link</span><span class="btn-arrow">↗</span></button>
+          <p class="form-note">No account needed · Your links are ready to share</p>
+        </form>
+        <div id="result" class="result-card hidden" aria-live="polite">
+          <div class="result-top"><span class="success-mark">✓</span><span>YOUR SHORT LINK IS READY</span></div>
+          <div class="result-link-row"><a id="short-link" href="#" target="_blank" rel="noopener"></a><button id="copy-btn" class="copy-btn" type="button">Copy link</button></div>
+          <div class="result-meta"><span id="result-code"></span><span id="result-expiry"></span></div>
+        </div>
+        <div id="create-error" class="error-message hidden" role="alert"></div>
+      </div>
+
+      <aside class="side-column">
+        <div class="panel info-panel">
+          <div class="step-label">BUILT FOR THE EVERYDAY</div>
+          <div class="feature"><span class="feature-icon">⌁</span><div><strong>Clean links</strong><p>Short, memorable URLs that are easy to share.</p></div></div>
+          <div class="feature"><span class="feature-icon">◷</span><div><strong>Expiry control</strong><p>Set an optional end date for temporary links.</p></div></div>
+          <div class="feature"><span class="feature-icon">↗</span><div><strong>Click insights</strong><p>Check total clicks and link status whenever you need.</p></div></div>
+        </div>
+        <div class="mini-note"><span class="mini-star">✳</span><p><strong>Small links. Big convenience.</strong><br>Paste a URL to get started.</p></div>
+      </aside>
+    </section>
+
+    <section class="panel analytics-panel">
+      <div class="panel-heading analytics-heading">
+        <div><div class="step-label">02 / ANALYTICS</div><h2>Know your numbers</h2><p class="section-copy">Look up a short code to see its destination, clicks, and expiry status.</p></div>
+        <span class="analytics-symbol">▥</span>
+      </div>
+      <form id="stats-form" class="stats-form">
+        <div class="input-wrap"><span class="input-icon">#</span><input id="stats-code" placeholder="Enter your short code" required maxlength="32"></div>
+        <button class="secondary-btn" type="submit">View analytics <span>→</span></button>
+      </form>
+      <div id="stats-result" class="stats-result hidden" aria-live="polite"></div>
+      <div id="stats-error" class="error-message hidden" role="alert"></div>
+    </section>
+
+    <footer><span>LINKLET <span class="brand-dot">·</span> BUILT WITH FASTAPI</span><a href="/docs" target="_blank" rel="noopener">API documentation ↗</a></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
