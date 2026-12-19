@@ -51,3 +51,37 @@ def test_custom_code_and_delete():
 
     missing_res = client.get("/api/stats/gh-link")
     assert missing_res.status_code == 404
+
+
+def test_expired_timestamp_is_rejected():
+    res = client.post(
+        "/api/shorten",
+        json={"url": "https://example.com", "expires_at": "2000-01-01T00:00:00Z"},
+    )
+    assert res.status_code == 422
+
+
+def test_non_http_url_is_rejected():
+    res = client.post(
+        "/api/shorten",
+        json={"url": "ftp://example.com/file.zip"},
+    )
+    assert res.status_code == 422
+
+
+def test_expired_short_url_returns_gone():
+    from datetime import datetime
+    from app.main import SessionLocal, URLRecord
+    db = SessionLocal()
+    try:
+        db.add(URLRecord(
+            short_code="expired-link",
+            original_url="https://example.com",
+            expires_at=datetime(2000, 1, 1),
+        ))
+        db.commit()
+    finally:
+        db.close()
+
+    res = client.get("/expired-link", follow_redirects=False)
+    assert res.status_code == 410
