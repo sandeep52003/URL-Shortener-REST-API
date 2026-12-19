@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 import os
+from pathlib import Path
 import secrets
 import string
 from typing import Optional
@@ -107,13 +108,16 @@ app = FastAPI(
     version="1.1.0",
 )
 
+# Resolve bundled frontend assets relative to this source file, not the serverless working directory.
+STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+
 # Serve the Linklet web interface from the same origin as the API.
-app.mount("/assets", StaticFiles(directory="static"), name="assets")
+app.mount("/assets", StaticFiles(directory=str(STATIC_DIR)), name="assets")
 
 
 @app.get("/", include_in_schema=False)
 def home():
-    return FileResponse("static/index.html")
+    return FileResponse(STATIC_DIR / "index.html")
 
 
 def _is_expired(record: URLRecord) -> bool:
