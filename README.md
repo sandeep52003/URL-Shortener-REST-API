@@ -1,6 +1,6 @@
 # URL Shortener REST API
 
-A lightweight, production-ready **URL Shortener REST API** built with **FastAPI** and **SQLAlchemy** (SQLite by default).
+A lightweight **URL Shortener REST API** built with **FastAPI** and **SQLAlchemy** (SQLite by default).
 
 ## Features
 - Create short URLs with random codes or optional custom aliases (`custom_code`)
